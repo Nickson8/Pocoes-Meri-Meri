@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Poções e Soluções — Beco da Última Saída</title>
+  <meta name="description"
+    content="Poções e Soluções: a loja de poções de Annabelle Merigold, no Beco da Última Saída. Poções artesanais desde 1867." />
+  <!-- TailwindCSS via CDN (utilitários auxiliares) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- ============================ NAVBAR ============================ -->
+  <header>
+    <nav id="navbar" aria-label="Menu principal">
+      <div class="nav-inner">
+        <a href="index.html" class="nav-logo" aria-label="Início">
+          <span class="leaf">🍂</span> Poções &amp; Soluções
+        </a>
+        <ul class="nav-links">
+          <li><a href="#sobre" class="nav-link hide-mobile">Sobre</a></li>
+          <li><a href="#historia" class="nav-link hide-mobile">História</a></li>
+          <li><a href="#produtos" class="nav-link">Poções</a></li>
+          <li><a href="#contato" class="nav-link hide-mobile">Contato</a></li>
+          <li><a href="login.html" class="nav-link admin">Admin</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ============================ HERO ============================ -->
+  <section id="hero">
+    <div class="hero-content">
+      <span class="hero-eyebrow">Beco da Última Saída</span>
+      <h1 class="hero-title">Poções e Soluções</h1>
+      <p class="hero-subtitle">
+        A casa de poções de Annabelle Merigold. Elixires, essências e caldeirões
+        para todo tipo de necessidade — preparados à mão desde 1867.
+      </p>
+      <div class="hero-actions">
+        <a href="#produtos" class="btn-primary">Ver Poções</a>
+        <a href="#historia" class="btn-outline">Nossa História</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ SOBRE ============================ -->
+  <section id="sobre" class="section">
+    <div class="container">
+      <h2 class="section-title">Sobre a Loja</h2>
+      <div class="divider"></div>
+      <div class="about-text" style="max-width: 760px; margin: 0 auto; text-align: center;">
+        <p>
+          Escondida no famoso Beco da Última Saída, a <strong>Poções e Soluções</strong> é o
+          destino dos bruxos e curiosos que procuram o elixir certo para cada ocasião.
+          De inspirações súbitas a perfumes misteriosos, cada frasco é cuidadosamente
+          preparado pela própria Annabelle Merigold.
+        </p>
+        <p>
+          Agora você pode conhecer todo o nosso catálogo sem sair de casa. Explore as
+          poções disponíveis, descubra seus efeitos (e efeitos colaterais!) e escolha a
+          sua favorita.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ HISTÓRIA ============================ -->
+  <section id="historia" class="section section-alt">
+    <div class="container">
+      <div style="text-align: center;">
+        <span class="history-badge">Desde 1867</span>
+      </div>
+      <h2 class="section-title">Nossa História</h2>
+      <p class="section-subtitle">Mais de 150 anos preparando poções</p>
+      <div class="about-text" style="max-width: 760px; margin: 0 auto 1rem; text-align: center;">
+        <p>
+          Fundada em <strong>1867</strong>, a Poções e Soluções já era ponto de encontro de
+          alquimistas muito antes do beco ganhar seu nome atual. Da primeira caldeira de cobre
+          aos elixires de hoje, mantemos viva a tradição da poção feita à mão.
+        </p>
+      </div>
+      <div class="history-grid">
+        <div class="history-card">
+          <img src="https://placehold.co/400x260/15151f/c9a227?text=1867" alt="A loja em 1867" />
+          <div class="caption">
+            <h3>A fundação</h3>
+            <p>1867 — A primeira caldeira é acesa no Beco da Última Saída.</p>
+          </div>
+        </div>
+        <div class="history-card">
+          <img src="https://placehold.co/400x260/15151f/9d4edd?text=Caldeirao" alt="O grande caldeirão" />
+          <div class="caption">
+            <h3>O grande caldeirão</h3>
+            <p>O caldeirão de cobre original, usado até hoje em receitas especiais.</p>
+          </div>
+        </div>
+        <div class="history-card">
+          <img src="https://placehold.co/400x260/15151f/2a9d8f?text=Annabelle" alt="Annabelle Merigold" />
+          <div class="caption">
+            <h3>Annabelle Merigold</h3>
+            <p>A atual mestra poçoeira, herdeira da receita da casa.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ PRODUTOS ============================ -->
+  <section id="produtos" class="section">
+    <div class="container">
+      <h2 class="section-title">Poções Disponíveis</h2>
+      <p class="section-subtitle">Escolha o seu elixir</p>
+      <div class="divider"></div>
+
+      <!-- Grid preenchido via JavaScript / AJAX (main.js) -->
+      <div id="products-grid" aria-live="polite" aria-label="Lista de poções">
+        <p class="grid-status">Carregando poções...</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ FOOTER / CONTATO ============================ -->
+  <footer id="contato">
+    <div class="footer-inner">
+      <div>
+        <h4>Poções &amp; Soluções</h4>
+        <p>A casa de poções de Annabelle Merigold, preparando elixires à mão desde 1867. Materias 100% orgânicos e (quase sempre) livres de maldições.</p>
+      </div>
+      <div>
+        <h4>Endereço</h4>
+        <p>Beco da Última Saída, nº 666</p>
+        <p>Aberto de lua nova a lua cheia (menos no natal)</p>
+      </div>
+      <div>
+        <h4>Contato</h4>
+        <a href="mailto:contato@pocoesesolucoes.com">contato@pocoesesolucoes.com</a>
+        <a href="tel:+5500000001867">+55 (85) 0000-1867</a>
+        <a href="#">Coruja-correio: Annabelle</a>
+      </div>
+    </div>
+    <p class="footer-copy">© 1867–2026 Poções e Soluções. Todos os direitos reservados.</p>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+
+</html>

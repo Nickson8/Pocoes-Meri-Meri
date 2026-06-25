@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Poções e Soluções — Painel Administrativo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <header>
+    <nav id="navbar" aria-label="Menu principal">
+      <div class="nav-inner">
+        <a href="index.html" class="nav-logo" aria-label="Início">
+          <span class="leaf">🍂</span> Poções &amp; Soluções
+        </a>
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link">← Voltar ao Site</a></li>
+          <li><a href="#" id="logout" class="nav-link admin">Sair</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main class="page-wrap">
+    <div class="container">
+      <h1 class="section-title" style="text-align: left; font-size: 2rem;">Gerenciar Poções</h1>
+      <p style="color: var(--muted); margin-top: 0;">Cadastre, liste e remova as poções da loja.</p>
+
+      <div style="display: grid; grid-template-columns: minmax(280px, 360px) 1fr; gap: 2rem; align-items: start; margin-top: 2rem;"
+        class="admin-layout">
+
+        <!-- ===================== CADASTRO ===================== -->
+        <div class="panel">
+          <h2 style="font-size: 1.3rem; margin-top: 0;">Nova Poção</h2>
+          <form id="form-pocao" novalidate>
+            <div class="form-group">
+              <label for="p-nome" class="form-label">Nome</label>
+              <input type="text" id="p-nome" class="form-input" placeholder="Poção da Boa Nota" required />
+            </div>
+            <div class="form-group">
+              <label for="p-descricao" class="form-label">Descrição</label>
+              <textarea id="p-descricao" class="form-textarea" placeholder="O que essa poção faz?"></textarea>
+            </div>
+            <div class="form-group">
+              <label for="p-imagem" class="form-label">URL da Imagem</label>
+              <input type="url" id="p-imagem" class="form-input" placeholder="https://..." />
+            </div>
+            <div class="form-group">
+              <label for="p-preco" class="form-label">Preço (moedas)</label>
+              <input type="number" id="p-preco" class="form-input" placeholder="100" min="0" step="1" required />
+            </div>
+            <button type="submit" class="btn-primary btn-full">+ Cadastrar Poção</button>
+            <p id="form-msg" style="font-size: 0.85rem; margin-top: 1rem; display: none;"></p>
+          </form>
+        </div>
+
+        <!-- ===================== LISTAGEM ===================== -->
+        <div class="panel" style="overflow-x: auto;">
+          <h2 style="font-size: 1.3rem; margin-top: 0;">Poções Cadastradas</h2>
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Imagem</th>
+                <th>Nome</th>
+                <th>Preço</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="pocoes-tbody">
+              <!-- Renderizado via JS -->
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const API_URL = 'http://localhost:3000/api';
+    const token = localStorage.getItem('token');
+    const user = JSON.parse(localStorage.getItem('user') || '{}');
+
+    // Guard de acesso: só administradores entram aqui.
+    if (!token || user.role !== 'admin') {
+      alert('Acesso negado. Faça login como administradora.');
+      window.location.href = 'login.html';
+    }
+
+    document.getElementById('logout').addEventListener('click', (e) => {
+      e.preventDefault();
+      localStorage.removeItem('token');
+      localStorage.removeItem('user');
+      window.location.href = 'login.html';
+    });
+
+    function escapeHtml(t) {
+      if (t === null || t === undefined) return '';
+      return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function formatarPreco(p) {
+      const v = Number(p);
+      return `${Number.isInteger(v) ? v : v.toFixed(2)} moedas`;
+    }
+
+    // Listar poções (GET público)
+    async function carregarPocoes() {
+      const tbody = document.getElementById('pocoes-tbody');
+      try {
+        const res = await fetch(`${API_URL}/pocoes`);
+        const pocoes = await res.json();
+
+        if (!pocoes.length) {
+          tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--muted)">Nenhuma poção cadastrada.</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = pocoes.map((p) => `
+          <tr>
+            <td>#${p.id}</td>
+            <td><img class="thumb" src="${escapeHtml(p.imagem)}" alt="${escapeHtml(p.nome)}"
+                 onerror="this.src='https://placehold.co/100x100/1a1a2e/8c8a99?text=?'"></td>
+            <td style="color:var(--heading);font-weight:600">${escapeHtml(p.nome)}</td>
+            <td>${formatarPreco(p.preco)}</td>
+            <td><button class="btn-danger" onclick="removerPocao(${p.id})">Remover</button></td>
+          </tr>
+        `).join('');
+      } catch (err) {
+        console.error(err);
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--danger)">Erro ao carregar poções.</td></tr>';
+      }
+    }
+
+    // Cadastrar poção (POST — admin)
+    document.getElementById('form-pocao').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById('form-msg');
+      msg.style.display = 'none';
+
+      const body = {
+        nome: document.getElementById('p-nome').value.trim(),
+        descricao: document.getElementById('p-descricao').value.trim(),
+        imagem: document.getElementById('p-imagem').value.trim(),
+        preco: document.getElementById('p-preco').value,
+      };
+
+      try {
+        const res = await fetch(`${API_URL}/pocoes`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+          body: JSON.stringify(body),
+        });
+        const data = await res.json();
+
+        if (res.ok) {
+          msg.textContent = 'Poção cadastrada com sucesso!';
+          msg.style.color = 'var(--primary)';
+          msg.style.display = 'block';
+          e.target.reset();
+          carregarPocoes();
+        } else {
+          msg.textContent = data.error || 'Erro ao cadastrar.';
+          msg.style.color = 'var(--danger)';
+          msg.style.display = 'block';
+        }
+      } catch (err) {
+        msg.textContent = 'Erro ao conectar com o servidor.';
+        msg.style.color = 'var(--danger)';
+        msg.style.display = 'block';
+      }
+    });
+
+    // Remover poção (DELETE — admin)
+    async function removerPocao(id) {
+      if (!confirm('Deseja realmente remover esta poção?')) return;
+      try {
+        const res = await fetch(`${API_URL}/pocoes/${id}`, {
+          method: 'DELETE',
+          headers: { 'Authorization': `Bearer ${token}` },
+        });
+        if (res.ok) {
+          carregarPocoes();
+        } else {
+          const data = await res.json();
+          alert(data.error || 'Erro ao remover.');
+        }
+      } catch (err) {
+        alert('Erro ao conectar com o servidor.');
+      }
+    }
+
+    carregarPocoes();
+  </script>
+
+  <style>
+    @media (max-width: 768px) {
+      .admin-layout { grid-template-columns: 1fr !important; }
+    }
+  </style>
+</body>
+
+</html>
