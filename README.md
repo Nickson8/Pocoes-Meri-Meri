@@ -43,8 +43,7 @@ pocao/
 ## 🚀 Como executar
 
 ### Pré-requisitos
-- [Node.js](https://nodejs.org/) (versão 16+ recomendada). **Não é necessário Docker** — o
-  SQLite em memória é embutido.
+- [Node.js](https://nodejs.org/) (versão 16+ recomendada).
 
 ### Passos
 
@@ -77,17 +76,3 @@ ou os padrões abaixo):
 
 Acesse <http://localhost:3000/login.html> (ou clique em **Admin** no menu) e faça login para
 abrir o painel de gerenciamento.
-
-## 🔌 Endpoints da API
-
-| Método | Rota               | Acesso  | Descrição                  |
-|--------|--------------------|---------|----------------------------|
-| GET    | `/api/ping`        | Público | Teste de saúde do servidor |
-| POST   | `/api/auth/login`  | Público | Login (retorna token JWT)  |
-| GET    | `/api/pocoes`      | Público | Lista todas as poções      |
-| POST   | `/api/pocoes`      | Admin   | Cadastra uma nova poção    |
-| DELETE | `/api/pocoes/:id`  | Admin   | Remove uma poção           |
-
-As rotas de admin exigem o cabeçalho `Authorization: Bearer <token>`.
-
-Campos de uma poção: `nome`, `descricao`, `imagem` (URL/caminho) e `preco` (em moedas).
